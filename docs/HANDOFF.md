@@ -28,6 +28,7 @@
 - La "×" de los modales es `position: absolute` explícito (la capa de vidrio pone `position: relative` a los hijos de `.modal-content.glass-card`).
 
 - Registro del modal de bienvenida: `apps-script.gs` guarda la fila en el Sheet y además envía dos correos con `MailApp`: un aviso al dueño del script (`Session.getEffectiveUser()`, así no queda ningún correo escrito en el repo) y un agradecimiento al visitante (validado; una sola vez por email, marcado en `PropertiesService`). Hay que pegar el script en Apps Script y **crear una nueva implementación** (o editar la existente → versión nueva) para que se active. El cupo de Gmail es de unos 100 correos al día.
+- `submitWelcomeForm()` NO espera la respuesta del endpoint (fetch con `keepalive`, sin `await`): con el envío de correos Apps Script tarda varios segundos y el botón se quedaba en "Enviando...".
 
 ## Pendientes
 - Habilitantes: Java, GCP, AWS, el Título de Ingeniería y el Título de Data Scientist (IPP Chile), el Diplomado en Cloud Computing (UDLA) y el Diplomado en IA y Data Science (U. de Chile) no tienen archivo (el repo `whuera/certificados` es privado y vacío). Hoy muestran "Bajo solicitud" con un correo ya redactado (mailto). Cuando estén los PDF, súbelos a `resources/` y cambia en cada fila "Solicitar" por un enlace "Ver" y la etiqueta a "Disponible".

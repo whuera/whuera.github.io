@@ -49,6 +49,9 @@ function doGet(e) {
 
     sheet.appendRow([fecha, nombre, email, empresa]);
 
+    // Los correos nunca deben romper el registro en la hoja
+    try { enviarCorreos(nombre, email, empresa, fecha); } catch (mailErr) { Logger.log(mailErr); }
+
     return ContentService
       .createTextOutput(JSON.stringify({ ok: true }))
       .setMimeType(ContentService.MimeType.JSON);
@@ -58,6 +61,63 @@ function doGet(e) {
       .createTextOutput(JSON.stringify({ ok: false, error: err.toString() }))
       .setMimeType(ContentService.MimeType.JSON);
   }
+}
+
+var CV_URL = 'https://whuera.github.io/';
+var EMAIL_RE = /^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/;
+
+/**
+ * Envía (1) aviso al dueño del script y (2) agradecimiento al visitante.
+ * El endpoint es público, así que: se valida el email, se recortan los campos
+ * y el agradecimiento se envía una sola vez por email (PropertiesService),
+ * para que nadie use el script como relay de spam.
+ */
+function enviarCorreos(nombre, email, empresa, fecha) {
+  nombre  = String(nombre).slice(0, 100);
+  empresa = String(empresa).slice(0, 100);
+  email   = String(email).trim().toLowerCase().slice(0, 150);
+
+  // 1) Aviso para ti (llega a la cuenta que ejecuta el script)
+  var owner = Session.getEffectiveUser().getEmail();
+  MailApp.sendEmail({
+    to: owner,
+    subject: 'Nuevo visitante en tu CV: ' + (nombre || 'Sin nombre') + (empresa ? ' (' + empresa + ')' : ''),
+    body: 'Alguien se registró en tu CV:\n\n' +
+          'Nombre:  ' + nombre + '\n' +
+          'Email:   ' + email + '\n' +
+          'Empresa: ' + empresa + '\n' +
+          'Fecha:   ' + fecha + '\n',
+    replyTo: EMAIL_RE.test(email) ? email : owner
+  });
+
+  // 2) Agradecimiento al visitante
+  if (!EMAIL_RE.test(email)) return;
+  // Una sola vez por email, para siempre: se marca en las propiedades del script
+  var props = PropertiesService.getScriptProperties();
+  var key = 'thx_' + Utilities.base64EncodeWebSafe(email);
+  if (props.getProperty(key)) return;
+  props.setProperty(key, new Date().toISOString());
+
+  var saludo = nombre ? 'Hola ' + nombre + ',' : 'Hola,';
+  MailApp.sendEmail({
+    to: email,
+    subject: 'Gracias por visitar mi perfil profesional',
+    name: 'William Huera',
+    replyTo: owner,
+    body: saludo + '\n\n' +
+          'Gracias por visitar mi CV y compartir tus datos. ' +
+          'Me pondré en contacto contigo pronto.\n\n' +
+          'Si quieres, puedes agendar una reunión directamente aquí:\n' +
+          'https://calendar.app.google/XAxKpgkTgd7bmVFv6\n\n' +
+          'Mi CV: ' + CV_URL + '\n\n' +
+          'Saludos,\nWilliam Huera'
+  });
+}
+
+// Prueba de correos — ejecútala desde el editor (te llegan los 2 correos a ti)
+function testCorreos() {
+  var yo = Session.getEffectiveUser().getEmail();
+  enviarCorreos('Prueba Manual', yo, 'Empresa de Prueba', new Date().toString());
 }
 
 // Función de prueba — ejecútala manualmente desde el editor de Apps Script

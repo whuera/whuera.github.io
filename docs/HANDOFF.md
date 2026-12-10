@@ -27,6 +27,8 @@
 - Contacto › Presencia Digital: código QR de LinkedIn (`images/linkedin-qr.png`, lleva a `linkedin.com/in/williamhuera`), sobre fondo blanco para que se pueda escanear también en modo oscuro; además es clicable.
 - La "×" de los modales es `position: absolute` explícito (la capa de vidrio pone `position: relative` a los hijos de `.modal-content.glass-card`).
 
+- Registro del modal de bienvenida: `apps-script.gs` guarda la fila en el Sheet y además envía dos correos con `MailApp`: un aviso al dueño del script (`Session.getEffectiveUser()`, así no queda ningún correo escrito en el repo) y un agradecimiento al visitante (validado; una sola vez por email, marcado en `PropertiesService`). Hay que pegar el script en Apps Script y **crear una nueva implementación** (o editar la existente → versión nueva) para que se active. El cupo de Gmail es de unos 100 correos al día.
+
 ## Pendientes
 - Habilitantes: Java, GCP, AWS, el Título de Ingeniería y el Título de Data Scientist (IPP Chile), el Diplomado en Cloud Computing (UDLA) y el Diplomado en IA y Data Science (U. de Chile) no tienen archivo (el repo `whuera/certificados` es privado y vacío). Hoy muestran "Bajo solicitud" con un correo ya redactado (mailto). Cuando estén los PDF, súbelos a `resources/` y cambia en cada fila "Solicitar" por un enlace "Ver" y la etiqueta a "Disponible".
 - Los dos simuladores transaccionales piden inicio de sesión: un reclutador solo verá la pantalla de login. El de BASE24-eps es de acceso restringido.

@@ -2257,3 +2257,99 @@ html, body { height: 100%; overflow: hidden; }
 .qr-card:hover img { transform: scale(1.04); }
 .qr-card:hover { color: var(--ink); }
 .qr-card i { color: #0a66c2; margin-right: 4px; }
+
+/* Robot de partículas (pestaña Datos), como fondo detrás de la foto y el nombre.
+   Los colores del tema se leen desde aquí en robot/robot.js:
+   color = acento, outline-color = texto, border-color = visor. */
+.about-hero {
+  position: relative;
+  isolation: isolate;
+  min-height: 300px;
+}
+.about-hero > :not(.robot-canvas) { position: relative; z-index: 1; }
+.robot-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  color: var(--secondary-color);
+  outline-color: var(--ink);
+  border: 0 solid #b83c0a;
+  opacity: 0;
+  transition: opacity 0.7s ease;
+  -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent);
+  mask-image: linear-gradient(to bottom, #000 72%, transparent);
+}
+:root[data-theme="dark"] .robot-canvas { border-color: #ff9a66; }
+/* Un poco más tenue que en Vortex: el texto va encima y tiene que leerse bien */
+.robot-canvas.ready { opacity: 0.75; }
+@media (max-width: 700px) { .about-hero { min-height: 260px; } }
+
+/* Datos básicos: mosaicos con ícono, etiqueta pequeña arriba y valor abajo */
+.info-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  margin: 0;
+}
+@media (min-width: 640px) {
+  .info-grid { grid-template-columns: repeat(2, 1fr); }
+  .info-tile--wide { grid-column: span 2; }
+}
+@media (min-width: 1000px) { .info-grid { grid-template-columns: repeat(3, 1fr); } }
+.info-tile {
+  display: grid;
+  grid-template-columns: 40px 1fr;
+  column-gap: 14px;
+  align-items: center;
+  padding: 14px 16px;
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  border-radius: 14px;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+.info-tile:hover { border-color: color-mix(in srgb, var(--secondary-color) 45%, var(--hairline)); }
+.info-tile > i {
+  grid-row: span 2;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  font-size: 0.95rem;
+  color: var(--secondary-color);
+  background: color-mix(in srgb, var(--secondary-color) 14%, transparent);
+}
+.info-tile dt {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.info-tile dd {
+  margin: 2px 0 0;
+  min-width: 0;
+  font-weight: 600;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.info-tile dd a { display: block; color: var(--secondary-color); text-decoration: none; }
+.info-tile dd a:hover { text-decoration: underline; }
+/* LinkedIn con código QR a la derecha (fondo blanco: se escanea también en modo oscuro) */
+.info-tile--qr { grid-template-columns: 40px 1fr auto; }
+.info-qr { grid-column: 3; grid-row: 1 / span 2; display: block; line-height: 0; }
+.info-qr img {
+  width: 84px;
+  height: 84px;
+  padding: 5px;
+  border-radius: 10px;
+  background: #fff;
+  border: 1px solid var(--hairline);
+  image-rendering: pixelated;
+  transition: transform 0.35s var(--spring);
+}
+.info-qr:hover img { transform: scale(1.06); }
+.info-hint { display: block; margin-top: 2px; font-size: 0.75rem; font-weight: 500; color: var(--muted); }

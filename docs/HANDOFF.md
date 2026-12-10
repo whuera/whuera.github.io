@@ -34,7 +34,11 @@
 
 - Pestaña Datos: los datos básicos son mosaicos (`<dl class="info-grid">` con `.info-tile`: ícono, etiqueta pequeña y valor), 3 columnas en escritorio, 2 en tableta y 1 en celular; el Email ocupa dos espacios (`.info-tile--wide`). Teléfono, Email y LinkedIn son enlaces; el mosaico de LinkedIn (`.info-tile--qr`) lleva a la derecha el mismo QR de Contacto (`images/linkedin-qr.png`). `.profile-info` sigue usándose en Formación.
 
+- Datos: C.I./RUT, Teléfono y Dirección muestran Ecuador y Chile, cada línea con su bandera (`.info-flag`, imágenes de flagcdn.com como en el Portafolio; no emojis, porque en Windows se ven como letras). Los números de C.I. y RUT están **enmascarados en el HTML** (`17••••••44`, `27.•••.•••-1`), también en `test.html`; los completos siguen en el historial de Git.
+- Certificaciones: franja de logos (`.cert-logos`) entre el título y la tabla: AWS, Google Cloud, Azure, Oracle, ACI Worldwide e IBM, enlazados desde Wikimedia Commons, sobre tarjetas blancas. El logo de ACI disponible es el antiguo ("ACI Universal Payments").
+
 ## Pendientes
+- Revisar si el PDF del CV (`CV Resume William Huera.pdf`) incluye la C.I. completa.
 - Habilitantes: Java, GCP, AWS, el Título de Ingeniería y el Título de Data Scientist (IPP Chile), el Diplomado en Cloud Computing (UDLA) y el Diplomado en IA y Data Science (U. de Chile) no tienen archivo (el repo `whuera/certificados` es privado y vacío). Hoy muestran "Bajo solicitud" con un correo ya redactado (mailto). Cuando estén los PDF, súbelos a `resources/` y cambia en cada fila "Solicitar" por un enlace "Ver" y la etiqueta a "Disponible".
 - Los dos simuladores transaccionales piden inicio de sesión: un reclutador solo verá la pantalla de login. El de BASE24-eps es de acceso restringido.
 - Las páginas de país (`ecuador.html`, `chile.html`, etc., cargadas en iframe del modal) y `metrics.html` mantienen su estilo oscuro propio; no siguen el tema.

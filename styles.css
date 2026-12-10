@@ -2353,3 +2353,27 @@ html, body { height: 100%; overflow: hidden; }
 }
 .info-qr:hover img { transform: scale(1.06); }
 .info-hint { display: block; margin-top: 2px; font-size: 0.75rem; font-weight: 500; color: var(--muted); }
+.info-flag { width: 20px; height: 15px; margin-right: 8px; vertical-align: -2px; border-radius: 3px; object-fit: cover; box-shadow: 0 0 0 1px var(--hairline); }
+.info-line { display: block; padding-left: 28px; text-indent: -28px; } /* el texto que pasa de línea queda alineado después de la bandera */
+
+/* Certificaciones: franja de logos (fondo blanco para que los logos oscuros se vean en modo oscuro) */
+.cert-logos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 12px;
+  margin: 0 0 20px;
+  padding: 0;
+  list-style: none;
+}
+.cert-logos li {
+  display: grid;
+  place-items: center;
+  height: 64px;
+  padding: 10px 16px;
+  background: #fff;
+  border: 1px solid var(--hairline);
+  border-radius: 14px;
+  transition: transform 0.35s var(--spring), border-color 0.2s ease;
+}
+.cert-logos li:hover { transform: translateY(-2px); border-color: color-mix(in srgb, var(--secondary-color) 45%, var(--hairline)); }
+.cert-logos img { max-width: 100%; max-height: 34px; object-fit: contain; }

@@ -917,18 +917,20 @@
             btn.disabled = true;
             btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i><span>Enviando...</span>';
 
-            try {
-                const params = new URLSearchParams({
-                    nombre,
-                    email,
-                    empresa,
-                    fecha: new Date().toLocaleString('es-EC')
-                });
-                await fetch(`${SHEETS_ENDPOINT}?${params.toString()}`, {
-                    method: 'GET',
-                    mode: 'no-cors'
-                });
-            } catch (_) { /* no-cors opaque — ignorar */ }
+            // No se espera la respuesta: Apps Script tarda varios segundos (guarda la fila
+            // y envía los correos) y la respuesta no-cors es opaca de todos modos.
+            // keepalive deja que la petición termine aunque el usuario siga navegando.
+            const params = new URLSearchParams({
+                nombre,
+                email,
+                empresa,
+                fecha: new Date().toLocaleString('es-EC')
+            });
+            fetch(`${SHEETS_ENDPOINT}?${params.toString()}`, {
+                method: 'GET',
+                mode: 'no-cors',
+                keepalive: true
+            }).catch(() => { /* sin red — ignorar */ });
 
             localStorage.setItem('cv_visitor_ts', Date.now().toString());
             status.style.color = '#3fb950';

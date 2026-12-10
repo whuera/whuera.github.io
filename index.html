@@ -12,7 +12,7 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
     <script src="https://d3js.org/d3.v7.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js"></script>
-    <link rel="stylesheet" href="styles.css?v=20261210e">
+    <link rel="stylesheet" href="styles.css?v=20261210j">
     <script>
         // Tema: light por defecto; se recuerda la elección del visitante
         try { if (localStorage.getItem('theme') === 'dark') document.documentElement.dataset.theme = 'dark'; } catch (e) {}
@@ -221,11 +221,11 @@
                     </div>
                     <dl class="info-grid">
                         <div class="info-tile"><i class="fas fa-user" aria-hidden="true"></i><dt>Nombre</dt><dd>William Eduardo Huera Ortiz</dd></div>
-                        <div class="info-tile"><i class="fas fa-id-card" aria-hidden="true"></i><dt>C.I.</dt><dd>1712740644</dd></div>
+                        <div class="info-tile"><i class="fas fa-id-card" aria-hidden="true"></i><dt>C.I. / RUT</dt><dd><span class="info-line"><img class="info-flag" src="https://flagcdn.com/w40/ec.png" alt="Ecuador" title="Ecuador (C.I.)" width="20" height="15">17••••••44</span><span class="info-line"><img class="info-flag" src="https://flagcdn.com/w40/cl.png" alt="Chile" title="Chile (RUT)" width="20" height="15">27.•••.•••-1</span></dd></div>
                         <div class="info-tile"><i class="fas fa-cake-candles" aria-hidden="true"></i><dt>Edad</dt><dd>43 años</dd></div>
                         <div class="info-tile"><i class="fas fa-heart" aria-hidden="true"></i><dt>Estado civil</dt><dd>Casado</dd></div>
-                        <div class="info-tile"><i class="fas fa-phone" aria-hidden="true"></i><dt>Teléfono</dt><dd><a href="tel:+593995331328">0995331328</a></dd></div>
-                        <div class="info-tile"><i class="fas fa-location-dot" aria-hidden="true"></i><dt>Dirección</dt><dd>Manglar Alto OE1-98</dd></div>
+                        <div class="info-tile"><i class="fas fa-phone" aria-hidden="true"></i><dt>Teléfono</dt><dd><a href="tel:+593995331328"><img class="info-flag" src="https://flagcdn.com/w40/ec.png" alt="Ecuador" title="Ecuador" width="20" height="15">+593 99 533 1328</a><a href="tel:+56985689661"><img class="info-flag" src="https://flagcdn.com/w40/cl.png" alt="Chile" title="Chile" width="20" height="15">+56 9 8568 9661</a></dd></div>
+                        <div class="info-tile"><i class="fas fa-location-dot" aria-hidden="true"></i><dt>Dirección</dt><dd><span class="info-line"><img class="info-flag" src="https://flagcdn.com/w40/ec.png" alt="Ecuador" title="Ecuador" width="20" height="15">Manglar Alto OE1-98, Quito</span><span class="info-line"><img class="info-flag" src="https://flagcdn.com/w40/cl.png" alt="Chile" title="Chile" width="20" height="15">Las Golondrinas 1770, Viña del Mar</span></dd></div>
                         <div class="info-tile info-tile--wide"><i class="fas fa-envelope" aria-hidden="true"></i><dt>Email</dt><dd><a href="mailto:eduardohuera@gmail.com">eduardohuera@gmail.com</a><a href="mailto:whuera@gmail.com">whuera@gmail.com</a></dd></div>
                         <div class="info-tile info-tile--qr"><i class="fab fa-linkedin-in" aria-hidden="true"></i><dt>LinkedIn</dt><dd><a href="https://ec.linkedin.com/in/williamhuera" target="_blank" rel="noopener noreferrer">in/williamhuera</a><span class="info-hint">Escanea para ver mi perfil</span></dd><a class="info-qr" href="https://www.linkedin.com/in/williamhuera/" target="_blank" rel="noopener noreferrer" title="Abrir mi perfil de LinkedIn"><img src="images/linkedin-qr.png" alt="Código QR de mi perfil de LinkedIn" width="84" height="84"></a></div>
                     </dl>
@@ -365,6 +365,14 @@
                 <!-- Certificaciones y Cursos -->
                 <section class="section" id="cursos" data-tab="Certificaciones" data-icon="fa-certificate">
                     <h2>Certificaciones Destacadas</h2>
+                    <ul class="cert-logos" aria-label="Plataformas y entidades certificadoras">
+                        <li title="AWS"><img src="https://upload.wikimedia.org/wikipedia/commons/9/93/Amazon_Web_Services_Logo.svg" alt="AWS" loading="lazy"></li>
+                        <li title="Google Cloud"><img src="https://upload.wikimedia.org/wikipedia/commons/5/51/Google_Cloud_logo.svg" alt="Google Cloud" loading="lazy"></li>
+                        <li title="Microsoft Azure"><img src="https://upload.wikimedia.org/wikipedia/commons/a/a8/Microsoft_Azure_Logo.svg" alt="Microsoft Azure" loading="lazy"></li>
+                        <li title="Oracle Cloud"><img src="https://upload.wikimedia.org/wikipedia/commons/5/50/Oracle_logo.svg" alt="Oracle Cloud" loading="lazy"></li>
+                        <li title="ACI Worldwide"><img src="https://upload.wikimedia.org/wikipedia/commons/5/58/ACI_Worldwide_Horizontal_Logo.gif" alt="ACI Worldwide" loading="lazy"></li>
+                        <li title="IBM"><img src="https://upload.wikimedia.org/wikipedia/commons/5/51/IBM_logo.svg" alt="IBM" loading="lazy"></li>
+                    </ul>
                     <table>
                         <tr>
                             <th>Tecnología / Rol</th>

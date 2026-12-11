@@ -12,7 +12,7 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
     <script src="https://d3js.org/d3.v7.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js"></script>
-    <link rel="stylesheet" href="styles.css?v=20261210j">
+    <link rel="stylesheet" href="styles.css?v=20261210p">
     <script>
         // Tema: light por defecto; se recuerda la elección del visitante
         try { if (localStorage.getItem('theme') === 'dark') document.documentElement.dataset.theme = 'dark'; } catch (e) {}
@@ -233,12 +233,20 @@
                 <!-- Datos Estudios -->
                 <section class="section" id="education" data-tab="Formación" data-icon="fa-graduation-cap">
                     <h2>Formación Académica</h2>
-                    <div class="profile-info">
-                        <p><strong>Ingeniería de Sistemas</strong><br>Universidad: E.S.P.E</p>
-                        <p><strong>Tecnología Administración</strong><br>Universidad: E.S.P.E. (en curso)</p>
-                        <p><strong>Diplomado Cloud Computing</strong><br>Udla Ecuador (finalizado)</p>
-                        <p><strong>Data Scientist</strong><br>IPP Chile (finalizado)</p>
-                        <p><strong>Diplomado Inteligencia Artificial y Data Science</strong><br>Universidad de Chile (finalizado)</p>
+                    <div class="edu-group">
+                        <h3 class="edu-country"><img class="info-flag" src="https://flagcdn.com/w40/ec.png" alt="" width="20" height="15">Ecuador</h3>
+                        <div class="edu-grid">
+                            <article class="edu-card"><div class="edu-logo"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/Logo_ESPE.png/120px-Logo_ESPE.png" alt="Logo ESPE" loading="lazy"></div><div><h4>Ingeniería de Sistemas</h4><p>Universidad de las Fuerzas Armadas ESPE</p></div></article>
+                            <article class="edu-card"><div class="edu-logo"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/Logo_ESPE.png/120px-Logo_ESPE.png" alt="Logo ESPE" loading="lazy"></div><div><h4>Tecnología en Administración</h4><p>Universidad de las Fuerzas Armadas ESPE</p><span class="edu-badge edu-badge--live">En curso</span></div></article>
+                            <article class="edu-card"><div class="edu-logo"><span class="edu-logo-text">UDLA</span></div><div><h4>Diplomado en Cloud Computing</h4><p>Universidad de Las Américas (UDLA)</p><span class="edu-badge">Finalizado</span></div></article>
+                        </div>
+                    </div>
+                    <div class="edu-group">
+                        <h3 class="edu-country"><img class="info-flag" src="https://flagcdn.com/w40/cl.png" alt="" width="20" height="15">Chile</h3>
+                        <div class="edu-grid">
+                            <article class="edu-card"><div class="edu-logo"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6a/Logo-IPP_%28002%29.png/120px-Logo-IPP_%28002%29.png" alt="Logo IPP" loading="lazy"></div><div><h4>Data Scientist</h4><p>Instituto Profesional Providencia (IPP)</p><span class="edu-badge">Finalizado</span></div></article>
+                            <article class="edu-card"><div class="edu-logo"><img src="https://upload.wikimedia.org/wikipedia/commons/4/4e/Coat_of_arms_of_the_University_of_Chile.svg" alt="Escudo de la Universidad de Chile" loading="lazy"></div><div><h4>Diplomado en Inteligencia Artificial y Data Science</h4><p>Universidad de Chile</p><span class="edu-badge">Finalizado</span></div></article>
+                        </div>
                     </div>
                 </section>
                 <!-- Datos Profesionales / Enfoque -->
@@ -297,69 +305,102 @@
                 </section>
                 <!-- Estadísticas -->
                 <section class="section" id="skills" data-tab="Habilidades" data-icon="fa-code">
-                    <h2>Estadísticas y Habilidades</h2>
-                    
-                    <div class="chart-container">
-                        <div class="chart">
-                            <h3>Lenguajes & Backend</h3>
-                            <div class="skill-bar">
-                                <div class="skill-info"><span class="skill-name">Java & Spring</span><span class="skill-label">Experto</span></div>
-                                <div class="stars"><i class="fas fa-star active"></i><i class="fas fa-star active"></i><i class="fas fa-star active"></i><i class="fas fa-star active"></i><i class="fas fa-star active"></i></div>
-                                <div style="text-align: right;"><a href="https://java-spring-boot-exam.vercel.app/" target="_blank" rel="noopener noreferrer"><button class="cert-btn"><i class="fas fa-flask"></i> Prueba Técnica</button></a></div>
+                    <h2>Habilidades Técnicas</h2>
+                    <div class="lvl-legend" aria-label="Cómo leer los niveles">
+                        <div><span class="lvl lvl--experto">Experto</span> Diseño y lidero soluciones, resuelvo los casos complejos y formo a otros.</div>
+                        <div><span class="lvl lvl--avanzado">Avanzado</span> Trabajo de forma autónoma en proyectos en producción.</div>
+                        <div><span class="lvl lvl--intermedio">Intermedio</span> Uso habitual en proyectos, con apoyo puntual.</div>
+                    </div>
+
+                    <div class="aci-block">
+                        <div class="aci-head">
+                            <div>
+                                <h3><i class="fas fa-exchange-alt" aria-hidden="true"></i> ACI BASE24-eps / UPF</h3>
+                                <p>Desarrollo, configuración y operación del switch transaccional</p>
                             </div>
-                            <div class="skill-bar">
-                                <div class="skill-info"><span class="skill-name">Python & Data Science</span><span class="skill-label">Avanzado</span></div>
-                                <div class="stars"><i class="fas fa-star active"></i><i class="fas fa-star active"></i><i class="fas fa-star active"></i><i class="fas fa-star active"></i><i class="fas fa-star-half-alt active"></i></div>
-                            </div>
-                            <div class="skill-bar">
-                                <div class="skill-info"><span class="skill-name">PL/SQL & Bases de Datos</span><span class="skill-label">Experto</span></div>
-                                <div class="stars"><i class="fas fa-star active"></i><i class="fas fa-star active"></i><i class="fas fa-star active"></i><i class="fas fa-star active"></i><i class="fas fa-star active"></i></div>
-                            </div>
-                            <div class="skill-bar">
-                                <div class="skill-info"><span class="skill-name">Arquitectura SOA / Integración</span><span class="skill-label">Experto</span></div>
-                                <div class="stars"><i class="fas fa-star active"></i><i class="fas fa-star active"></i><i class="fas fa-star active"></i><i class="fas fa-star active"></i><i class="fas fa-star-half-alt active"></i></div>
+                            <span class="lvl lvl--experto">Experto</span>
+                        </div>
+                        <div class="aci-grid">
+                            <div class="aci-item"><i class="fas fa-code" aria-hidden="true"></i><div><h4>Desarrollo</h4><p><strong>C++</strong> para la lógica de ruteo y autorización transaccional en BASE24-eps; <strong>ACI Scripting</strong> para reglas de ruteo, autorización y personalización de flujos transaccionales; <strong>TACL</strong> en HP NonStop.</p></div></div>
+                            <div class="aci-item"><i class="fas fa-cubes" aria-hidden="true"></i><div><h4>UP Framework</h4><p>Servicios de negocio de BASE24-eps y endpoints UP (SOAP/REST) construidos con <strong>UP Builder</strong>.</p></div></div>
+                            <div class="aci-item"><i class="fas fa-sliders-h" aria-hidden="true"></i><div><h4>Configuración del switch</h4><p>Integrated Server, CDH ATM Device Handler, Managed Lists, EOPP y particionamiento de archivos, todo desde <strong>ACI Desktop</strong> (GUI / Consola).</p></div></div>
+                            <div class="aci-item"><i class="fas fa-tools" aria-hidden="true"></i><div><h4>Operación y soporte</h4><p>Journal Perusal / Journal Query, DALCI y System Operations en HP NonStop (Guardian), UNIX y Linux.</p></div></div>
+                            <div class="aci-item"><i class="fas fa-network-wired" aria-hidden="true"></i><div><h4>Redes e integración</h4><p>VISA, Mastercard, Discover, Redbanc y Banred, además de APIs Java (Spring) y Oracle PL/SQL.</p></div></div>
+                        </div>
+                        <div class="aci-chips"><span>C++</span><span>ACI Scripting</span><span>TACL</span><span>UP Builder</span><span>ACI Desktop</span><span>HP NonStop</span><span>SOAP / REST</span><span>VISA</span><span>Mastercard</span><span>Redbanc</span><span>Banred</span></div>
+                    </div>
+
+                    <div class="aci-block">
+                        <div class="aci-head">
+                            <div>
+                                <h3><i class="fas fa-code" aria-hidden="true"></i> Lenguajes de programación</h3>
+                                <p>Backend y frontend, con el nivel de cada uno</p>
                             </div>
                         </div>
-                        
-                        <div class="chart">
-                            <h3>Frontend & UI/UX</h3>
-                            <div class="skill-bar">
-                                <div class="skill-info"><span class="skill-name">JavaScript / TypeScript</span><span class="skill-label">Avanzado</span></div>
-                                <div class="stars"><i class="fas fa-star active"></i><i class="fas fa-star active"></i><i class="fas fa-star active"></i><i class="fas fa-star active"></i><i class="far fa-star inactive"></i></div>
+                        <div class="lang-grid">
+                            <div class="lang-card">
+                                <h4><i class="fas fa-server" aria-hidden="true"></i> Backend</h4>
+                                <ul>
+                                <li class="skill-row"><div class="skill-head"><span class="skill-name">Java &amp; Spring</span><a class="skill-test" href="https://java-spring-boot-exam.vercel.app/" target="_blank" rel="noopener noreferrer" title="Prueba técnica de Java y Spring"><i class="fas fa-flask" aria-hidden="true"></i> Prueba técnica</a><span class="lvl lvl--experto">Experto</span></div><div class="lvl-bar" role="img" aria-label="Nivel Experto: 5 de 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div></li>
+                                <li class="skill-row"><div class="skill-head"><span class="skill-name">PL/SQL &amp; Bases de Datos</span><span class="lvl lvl--experto">Experto</span></div><div class="lvl-bar" role="img" aria-label="Nivel Experto: 5 de 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div></li>
+                                <li class="skill-row"><div class="skill-head"><span class="skill-name">Arquitectura SOA / Integración</span><span class="lvl lvl--experto">Experto</span></div><div class="lvl-bar" role="img" aria-label="Nivel Experto: 5 de 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div></li>
+                                <li class="skill-row"><div class="skill-head"><span class="skill-name">Python &amp; Data Science</span><span class="lvl lvl--avanzado">Avanzado</span></div><div class="lvl-bar" role="img" aria-label="Nivel Avanzado: 4 de 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div></li>
+                                <li class="skill-row"><div class="skill-head"><span class="skill-name">C# / PHP</span><span class="lvl lvl--intermedio">Intermedio</span></div><div class="lvl-bar" role="img" aria-label="Nivel Intermedio: 3 de 5"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div></li>
+                                                            </ul>
                             </div>
-                            <div class="skill-bar">
-                                <div class="skill-info"><span class="skill-name">Diseño Moderno (Glassmorphism, 3D)</span><span class="skill-label">Avanzado</span></div>
-                                <div class="stars"><i class="fas fa-star active"></i><i class="fas fa-star active"></i><i class="fas fa-star active"></i><i class="fas fa-star active"></i><i class="fas fa-star-half-alt active"></i></div>
-                            </div>
-                            <div class="skill-bar">
-                                <div class="skill-info"><span class="skill-name">Animaciones & Microinteracciones</span><span class="skill-label">Sólido</span></div>
-                                <div class="stars"><i class="fas fa-star active"></i><i class="fas fa-star active"></i><i class="fas fa-star active"></i><i class="fas fa-star-half-alt active"></i><i class="far fa-star inactive"></i></div>
-                            </div>
-                            <div class="skill-bar">
-                                <div class="skill-info"><span class="skill-name">C# / PHP / HTML</span><span class="skill-label">Sólido</span></div>
-                                <div class="stars"><i class="fas fa-star active"></i><i class="fas fa-star active"></i><i class="fas fa-star active"></i><i class="fas fa-star-half-alt active"></i><i class="far fa-star inactive"></i></div>
-                            </div>
-                        </div>
-                        
-                        <div class="chart">
-                            <h3>Infraestructura & Cloud</h3>
-                            <div class="skill-bar">
-                                <div class="skill-info"><span class="skill-name">Linux (RedHat, Centos, Kali)</span><span class="skill-label">Experto</span></div>
-                                <div class="stars"><i class="fas fa-star active"></i><i class="fas fa-star active"></i><i class="fas fa-star active"></i><i class="fas fa-star active"></i><i class="fas fa-star active"></i></div>
-                            </div>
-                            <div class="skill-bar">
-                                <div class="skill-info"><span class="skill-name">Cloud AWS / Azure / GCP</span><span class="skill-label">Avanzado</span></div>
-                                <div class="stars"><i class="fas fa-star active"></i><i class="fas fa-star active"></i><i class="fas fa-star active"></i><i class="fas fa-star active"></i><i class="fas fa-star-half-alt active"></i></div>
-                            </div>
-                            <div class="skill-bar">
-                                <div class="skill-info"><span class="skill-name">Seguridad Informática</span><span class="skill-label">Avanzado</span></div>
-                                <div class="stars"><i class="fas fa-star active"></i><i class="fas fa-star active"></i><i class="fas fa-star active"></i><i class="fas fa-star active"></i><i class="fas fa-star-half-alt active"></i></div>
-                            </div>
-                            <div class="skill-bar">
-                                <div class="skill-info"><span class="skill-name">Networking / Telecomunicaciones</span><span class="skill-label">Experto</span></div>
-                                <div class="stars"><i class="fas fa-star active"></i><i class="fas fa-star active"></i><i class="fas fa-star active"></i><i class="fas fa-star active"></i><i class="fas fa-star active"></i></div>
+                            <div class="lang-card">
+                                <h4><i class="fas fa-desktop" aria-hidden="true"></i> Frontend</h4>
+                                <ul>
+                                <li class="skill-row"><div class="skill-head"><span class="skill-name">JavaScript / TypeScript</span><span class="lvl lvl--avanzado">Avanzado</span></div><div class="lvl-bar" role="img" aria-label="Nivel Avanzado: 4 de 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div></li>
+                                <li class="skill-row"><div class="skill-head"><span class="skill-name">Diseño moderno (Glassmorphism, 3D)</span><span class="lvl lvl--avanzado">Avanzado</span></div><div class="lvl-bar" role="img" aria-label="Nivel Avanzado: 4 de 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div></li>
+                                <li class="skill-row"><div class="skill-head"><span class="skill-name">HTML / CSS</span><span class="lvl lvl--intermedio">Intermedio</span></div><div class="lvl-bar" role="img" aria-label="Nivel Intermedio: 3 de 5"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div></li>
+                                <li class="skill-row"><div class="skill-head"><span class="skill-name">Animaciones &amp; microinteracciones</span><span class="lvl lvl--intermedio">Intermedio</span></div><div class="lvl-bar" role="img" aria-label="Nivel Intermedio: 3 de 5"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div></li>
+                                                            </ul>
                             </div>
                         </div>
+                        <div class="aci-chips"><span>Java</span><span>Spring</span><span>PL/SQL</span><span>Python</span><span>C#</span><span>PHP</span><span>JavaScript</span><span>TypeScript</span><span>HTML</span><span>CSS</span></div>
+                    </div>
+                    <div class="aci-block">
+                        <div class="aci-head">
+                            <div>
+                                <h3><i class="fas fa-brain" aria-hidden="true"></i> IA, LLM &amp; Machine Learning</h3>
+                                <p>Modelos, agentes inteligentes y automatización de procesos</p>
+                            </div>
+                        </div>
+                        <div class="lang-grid">
+                            <div class="lang-card">
+                                <h4><i class="fas fa-chart-line" aria-hidden="true"></i> Machine Learning</h4>
+                                <ul>
+                                <li class="skill-row"><div class="skill-head"><span class="skill-name">Entrenamiento y evaluación de modelos</span><span class="lvl lvl--avanzado">Avanzado</span></div><div class="lvl-bar" role="img" aria-label="Nivel Avanzado: 4 de 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div></li>
+                                <li class="skill-row"><div class="skill-head"><span class="skill-name">Preparación y análisis de datos (Pandas)</span><span class="lvl lvl--avanzado">Avanzado</span></div><div class="lvl-bar" role="img" aria-label="Nivel Avanzado: 4 de 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div></li>
+                                <li class="skill-row"><div class="skill-head"><span class="skill-name">Modelos supervisados y no supervisados</span><span class="lvl lvl--avanzado">Avanzado</span></div><div class="lvl-bar" role="img" aria-label="Nivel Avanzado: 4 de 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div></li>
+                                </ul>
+                            </div>
+                            <div class="lang-card">
+                                <h4><i class="fas fa-robot" aria-hidden="true"></i> LLM, agentes y automatización</h4>
+                                <ul>
+                                <li class="skill-row"><div class="skill-head"><span class="skill-name">Integración de LLM en aplicaciones (APIs)</span><span class="lvl lvl--avanzado">Avanzado</span></div><div class="lvl-bar" role="img" aria-label="Nivel Avanzado: 4 de 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div></li>
+                                <li class="skill-row"><div class="skill-head"><span class="skill-name">Agentes IA y orquestación de herramientas</span><span class="lvl lvl--avanzado">Avanzado</span></div><div class="lvl-bar" role="img" aria-label="Nivel Avanzado: 4 de 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div></li>
+                                <li class="skill-row"><div class="skill-head"><span class="skill-name">Automatización de flujos con n8n</span><span class="lvl lvl--avanzado">Avanzado</span></div><div class="lvl-bar" role="img" aria-label="Nivel Avanzado: 4 de 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div></li>
+                                <li class="skill-row"><div class="skill-head"><span class="skill-name">Prompt engineering y RAG</span><span class="lvl lvl--avanzado">Avanzado</span></div><div class="lvl-bar" role="img" aria-label="Nivel Avanzado: 4 de 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div></li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="aci-chips"><span>Python</span><span>scikit-learn</span><span>Pandas</span><span>LLM</span><span>RAG</span><span>Prompt engineering</span><span>Agentes IA</span><span>n8n</span><span>APIs REST</span><span>Webhooks</span></div>
+                    </div>
+                    <div class="aci-block">
+                        <div class="aci-head">
+                            <div>
+                                <h3><i class="fas fa-cloud" aria-hidden="true"></i> Infraestructura &amp; Cloud</h3>
+                                <p>Sistemas operativos, redes, cloud y seguridad</p>
+                            </div>
+                        </div>
+                        <ul class="skill-cols">
+                                <li class="skill-row"><div class="skill-head"><span class="skill-name">Linux (Red Hat, CentOS, Kali)</span><span class="lvl lvl--experto">Experto</span></div><div class="lvl-bar" role="img" aria-label="Nivel Experto: 5 de 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div></li>
+                                <li class="skill-row"><div class="skill-head"><span class="skill-name">Networking / Telecomunicaciones</span><span class="lvl lvl--experto">Experto</span></div><div class="lvl-bar" role="img" aria-label="Nivel Experto: 5 de 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div></li>
+                                <li class="skill-row"><div class="skill-head"><span class="skill-name">Cloud AWS / Azure / GCP</span><span class="lvl lvl--avanzado">Avanzado</span></div><div class="lvl-bar" role="img" aria-label="Nivel Avanzado: 4 de 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div></li>
+                                <li class="skill-row"><div class="skill-head"><span class="skill-name">Seguridad informática</span><span class="lvl lvl--avanzado">Avanzado</span></div><div class="lvl-bar" role="img" aria-label="Nivel Avanzado: 4 de 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div></li>
+                                                    </ul>
                     </div>
                 </section>
                 <!-- Certificaciones y Cursos -->
@@ -846,20 +887,15 @@
             Object.values(INTERVIEW_FRAMES).forEach(cfg => document.getElementById(cfg.iframe).removeAttribute('src'));
         }
 
-        document.addEventListener('DOMContentLoaded', function () {
-            var modalsWithScroll = ['#iaModal .modal-content', '#txModal .modal-content', '#solModal .modal-content', '#pmModal .modal-content'];
-            modalsWithScroll.forEach(function (sel) {
-                var el = document.querySelector(sel);
-                var timer;
-                el.addEventListener('scroll', function () {
-                    el.classList.add('scrolling');
-                    clearTimeout(timer);
-                    timer = setTimeout(function () {
-                        el.classList.remove('scrolling');
-                    }, 1000);
-                });
-            });
-        });
+        // Barras de scroll estilo Apple: se muestran mientras cualquier contenedor hace scroll
+        // y se ocultan 900 ms después (el evento scroll no burbujea, por eso se escucha en captura).
+        document.addEventListener('scroll', function (e) {
+            var el = e.target === document ? document.documentElement : e.target;
+            if (!el.classList) return;
+            el.classList.add('is-scrolling');
+            clearTimeout(el._sbTimer);
+            el._sbTimer = setTimeout(function () { el.classList.remove('is-scrolling'); }, 900);
+        }, { capture: true, passive: true });
 
         function validateCaptcha() {
             const input = parseInt(document.getElementById('captchaAnswer').value, 10);

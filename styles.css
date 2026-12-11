@@ -852,73 +852,6 @@ footer {
   }
 }
 
-/* IA Implementations Modal - Custom Scrollbar (auto-hide) */
-#iaModal .modal-content {
-  scrollbar-width: thin;
-  scrollbar-color: transparent transparent;
-  transition: scrollbar-color 0.3s;
-}
-
-#iaModal .modal-content:hover {
-  scrollbar-color: var(--secondary-color) var(--surface);
-}
-
-#iaModal .modal-content::-webkit-scrollbar {
-  width: 6px;
-}
-
-#iaModal .modal-content::-webkit-scrollbar-track {
-  background: transparent;
-  border-radius: 3px;
-}
-
-#iaModal .modal-content::-webkit-scrollbar-thumb {
-  background: transparent;
-  border-radius: 3px;
-  transition: background 0.3s;
-}
-
-#iaModal .modal-content.scrolling::-webkit-scrollbar-thumb {
-  background: var(--secondary-color);
-}
-
-#iaModal .modal-content.scrolling::-webkit-scrollbar-track {
-  background: var(--surface);
-}
-
-/* PM Metrics Modal - Custom Scrollbar (auto-hide) */
-#pmModal .modal-content {
-  scrollbar-width: thin;
-  scrollbar-color: transparent transparent;
-  transition: scrollbar-color 0.3s;
-}
-
-#pmModal .modal-content:hover {
-  scrollbar-color: var(--secondary-color) var(--surface);
-}
-
-#pmModal .modal-content::-webkit-scrollbar {
-  width: 6px;
-}
-
-#pmModal .modal-content::-webkit-scrollbar-track {
-  background: transparent;
-  border-radius: 3px;
-}
-
-#pmModal .modal-content::-webkit-scrollbar-thumb {
-  background: transparent;
-  border-radius: 3px;
-}
-
-#pmModal .modal-content.scrolling::-webkit-scrollbar-thumb {
-  background: var(--secondary-color);
-}
-
-#pmModal .modal-content.scrolling::-webkit-scrollbar-track {
-  background: var(--surface);
-}
-
 /* PM Table */
 .pm-table-wrapper {
   overflow-x: auto;
@@ -1903,8 +1836,6 @@ html, body { height: 100%; overflow: hidden; }
   min-height: 0;
   overflow-y: auto;
   overscroll-behavior: contain;
-  scrollbar-width: thin;
-  scrollbar-color: var(--hairline) transparent;
   animation: segIn 0.45s var(--spring) both !important;
 }
 @keyframes segIn {
@@ -2170,10 +2101,8 @@ html, body { height: 100%; overflow: hidden; }
 .ia-impl-img-wide { width: 100%; }
 .ia-profinance-btn { color: var(--ok); background: rgba(31, 157, 107, 0.1); border-color: rgba(31, 157, 107, 0.3); }
 .ia-profinance-btn:hover { color: var(--ok); background: rgba(31, 157, 107, 0.18); border-color: rgba(31, 157, 107, 0.5); }
-#txModal .modal-content { scrollbar-width: thin; scrollbar-color: var(--hairline) transparent; }
 /* keep the close "×" in the top-right corner (glass layer sets children to relative) */
 .modal-content.glass-card > .close-modal { position: absolute; top: 18px; right: 22px; z-index: 2; }
-#solModal .modal-content { scrollbar-width: thin; scrollbar-color: var(--hairline) transparent; }
 
 /* Entrevístame modal — tabs (Agendar reunión / Entrevista virtual IA) */
 .iv-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-right: 40px; }
@@ -2377,3 +2306,190 @@ html, body { height: 100%; overflow: hidden; }
 }
 .cert-logos li:hover { transform: translateY(-2px); border-color: color-mix(in srgb, var(--secondary-color) 45%, var(--hairline)); }
 .cert-logos img { max-width: 100%; max-height: 34px; object-fit: contain; }
+
+/* Formación: agrupada por país, tarjetas con el logo de cada institución */
+.edu-group + .edu-group { margin-top: 24px; }
+.edu-country {
+  display: flex;
+  align-items: center;
+  margin: 0 0 12px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.edu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 12px;
+}
+.edu-card {
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  gap: 16px;
+  align-items: center;
+  padding: 16px;
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  border-radius: 14px;
+  transition: border-color 0.2s ease;
+}
+.edu-card:hover { border-color: color-mix(in srgb, var(--secondary-color) 45%, var(--hairline)); }
+.edu-logo {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  padding: 6px;
+  background: #fff; /* los logos se ven igual en modo oscuro */
+  border: 1px solid var(--hairline);
+  border-radius: 12px;
+}
+.edu-logo img { width: 50px; height: 50px; object-fit: contain; } /* 64px - padding - borde */
+.edu-logo-text { font-weight: 800; font-size: 0.85rem; letter-spacing: 0.04em; color: #8a1538; }
+.edu-card h4 { margin: 0 0 4px; font-size: 0.98rem; line-height: 1.3; color: var(--ink); }
+.edu-card p { margin: 0; font-size: 0.85rem; color: var(--muted); }
+.edu-badge {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 2px 10px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  border-radius: 999px;
+  color: var(--secondary-color);
+  background: color-mix(in srgb, var(--secondary-color) 12%, transparent);
+}
+.edu-badge--live { color: #1a7f37; background: rgba(46, 160, 67, 0.14); }
+
+/* Habilidades: niveles explícitos (leyenda + barra de 5 segmentos), grupos y bloque ACI */
+.lvl {
+  display: inline-block;
+  padding: 2px 10px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.lvl--experto { color: #fff; background: var(--secondary-color); }
+.lvl--avanzado { color: var(--secondary-color); background: color-mix(in srgb, var(--secondary-color) 16%, transparent); }
+.lvl--intermedio { color: var(--muted); background: color-mix(in srgb, var(--muted) 14%, transparent); }
+.lvl-legend {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 8px 20px;
+  margin: 0 0 20px;
+  padding: 12px 16px;
+  font-size: 0.82rem;
+  color: var(--muted);
+  background: var(--surface);
+  border: 1px dashed var(--hairline);
+  border-radius: 12px;
+}
+.lvl-legend .lvl { margin-right: 6px; }
+
+.aci-block {
+  margin-bottom: 20px;
+  padding: 20px;
+  border: 1px solid color-mix(in srgb, var(--secondary-color) 35%, var(--hairline));
+  border-radius: 16px;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--secondary-color) 10%, transparent), var(--surface));
+}
+.aci-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 16px; }
+.aci-head h3 { margin: 0 0 4px; font-size: 1.15rem; color: var(--ink); }
+.aci-head h3 i { color: var(--secondary-color); margin-right: 6px; }
+.aci-head p { margin: 0; font-size: 0.88rem; color: var(--muted); }
+.aci-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; }
+.aci-item {
+  display: grid;
+  grid-template-columns: 34px 1fr;
+  gap: 12px;
+  padding: 14px;
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  border-radius: 12px;
+}
+.aci-item > i {
+  display: grid; place-items: center;
+  width: 34px; height: 34px;
+  border-radius: 10px;
+  font-size: 0.85rem;
+  color: var(--secondary-color);
+  background: color-mix(in srgb, var(--secondary-color) 14%, transparent);
+}
+.aci-item h4 { margin: 0 0 4px; font-size: 0.92rem; color: var(--ink); }
+.aci-item p { margin: 0; font-size: 0.84rem; line-height: 1.5; color: var(--text-color); }
+.aci-item strong { color: var(--ink); }
+.aci-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+.aci-chips span {
+  padding: 3px 10px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  border-radius: 999px;
+}
+
+.skill-groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+.skill-group {
+  padding: 18px;
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  border-radius: 16px;
+}
+.skill-group h3 { margin: 0 0 14px; font-size: 1rem; color: var(--ink); }
+.skill-group h3 i { color: var(--secondary-color); margin-right: 6px; }
+.skill-group ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 14px; }
+.skill-head { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+.skill-head .skill-name { flex: 1; font-size: 0.9rem; font-weight: 500; color: var(--ink); }
+.lvl-bar { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
+.lvl-bar i { height: 6px; border-radius: 3px; background: var(--hairline); }
+.lvl-bar i.on { background: var(--secondary-color); }
+.skill-test {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--secondary-color);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.skill-test:hover { text-decoration: underline; }
+
+/* Barras de scroll estilo Apple: finas, redondeadas, sobre fondo transparente y visibles solo
+   mientras se hace scroll (la clase .is-scrolling la pone un único listener en index.html). */
+:root { --sb-thumb: rgba(15, 30, 51, 0.32); --sb-thumb-hover: rgba(15, 30, 51, 0.5); }
+:root[data-theme="dark"] { --sb-thumb: rgba(238, 243, 251, 0.32); --sb-thumb-hover: rgba(238, 243, 251, 0.5); }
+::-webkit-scrollbar { width: 12px; height: 12px; background: transparent; }
+::-webkit-scrollbar-track, ::-webkit-scrollbar-corner { background: transparent; }
+::-webkit-scrollbar-thumb {
+  min-height: 40px;
+  background-color: transparent;
+  background-clip: padding-box;
+  border: 3px solid transparent; /* deja 6px visibles y un área de agarre más ancha */
+  border-radius: 999px;
+}
+.is-scrolling::-webkit-scrollbar-thumb { background-color: var(--sb-thumb); }
+::-webkit-scrollbar-thumb:hover { background-color: var(--sb-thumb-hover); }
+/* Firefox no tiene ::-webkit-scrollbar. Solo aquí se usan scrollbar-width/color, porque en Chrome y
+   Safari esas propiedades anulan los estilos ::-webkit-scrollbar de arriba. */
+@supports (-moz-appearance: none) {
+  * { scrollbar-width: thin; scrollbar-color: transparent transparent; }
+  .is-scrolling { scrollbar-color: var(--sb-thumb) transparent; }
+}
+
+/* Habilidades: bloques Lenguajes de programación e Infraestructura (mismo estilo que el bloque ACI) */
+.lang-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; }
+.lang-card { padding: 16px; background: var(--surface); border: 1px solid var(--hairline); border-radius: 12px; }
+.lang-card h4 { margin: 0 0 14px; font-size: 0.95rem; color: var(--ink); }
+.lang-card h4 i { color: var(--secondary-color); margin-right: 6px; }
+.lang-card ul, .skill-cols { margin: 0; padding: 0; list-style: none; display: grid; gap: 14px; }
+.skill-cols {
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  column-gap: 24px;
+  padding: 16px;
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  border-radius: 12px;
+}

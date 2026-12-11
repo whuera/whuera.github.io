@@ -12,7 +12,7 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
     <script src="https://d3js.org/d3.v7.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js"></script>
-    <link rel="stylesheet" href="styles.css?v=20261210p">
+    <link rel="stylesheet" href="styles.css?v=20261210s">
     <script>
         // Tema: light por defecto; se recuerda la elección del visitante
         try { if (localStorage.getItem('theme') === 'dark') document.documentElement.dataset.theme = 'dark'; } catch (e) {}
@@ -603,9 +603,20 @@
             const canvas = document.getElementById('robotCanvas');
             if (!canvas) return;
             const idle = window.requestIdleCallback || (cb => setTimeout(cb, 200));
-            idle(() => import('./robot/robot.js?v=20261210b')
+            idle(() => import('./robot/robot.js?v=20261210c')
                 .then(m => m.mountRobot(canvas))
                 .catch(err => { console.warn('Robot no disponible:', err); canvas.remove(); }));
+            // Ola «velos de seda» detrás de cada pestaña, menos Portafolio.
+            const waves = [...document.querySelectorAll('.section[data-tab]:not(#portfolio)')].map(sec => {
+                const c = document.createElement('canvas');
+                c.className = 'robot-canvas wave-canvas';
+                c.setAttribute('aria-hidden', 'true');
+                sec.prepend(c);
+                return c;
+            });
+            idle(() => import('./robot/wave.js?v=20261210m')
+                .then(m => waves.forEach(c => m.mountWave(c)))
+                .catch(err => { console.warn('Ola no disponible:', err); waves.forEach(c => c.remove()); }));
         }
 
         // Modal Logic

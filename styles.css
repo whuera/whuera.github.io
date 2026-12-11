@@ -2524,3 +2524,7 @@ html, body { height: 100%; overflow: hidden; }
 #worldMap .marker-dot { fill: #fff; stroke: var(--secondary-color); stroke-width: 1.5; }
 .map-legend { border-top: 0; }
 .legend-dot { background: var(--secondary-color); box-shadow: 0 0 6px color-mix(in srgb, var(--secondary-color) 60%, transparent); }
+
+/* Portafolio: nota de proyectos representativos */
+.pf-note { display: flex; gap: 10px; align-items: flex-start; margin: 20px 0 0; padding: 14px 18px; border-radius: 14px; background: color-mix(in srgb, var(--secondary-color) 8%, transparent); color: var(--muted); font-size: 0.95rem; line-height: 1.6; }
+.pf-note i { color: var(--secondary-color); margin-top: 4px; }

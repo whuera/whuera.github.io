@@ -45,6 +45,8 @@
 - Portafolio, Argentina (`argentina.html`): un proyecto, Mantenimiento Evolutivo MercadoLibre y MercadoPago (microservicios backend y microapps frontend), con tecnologías y entornos de desarrollo que indicó el usuario. Rol "Desarrollador Full Stack (Backend y Frontend)" deducido de la descripción. Argentina muestra "1 proyecto".
 - Portafolio, Costa Rica y Panamá: proyecto "Mantenimiento Evolutivo Scotiabank", mismo contenido que el de Argentina pero con cliente Scotiabank. Costa Rica: 1 proyecto (reemplaza los dos vacíos). Panamá: 2 proyectos (Davivienda + Scotiabank). Las páginas `costarica.html` y `panama.html` quedaron en español.
 
+- Portafolio: nota `.pf-note` bajo los indicadores que explica que los proyectos son una muestra representativa de la trayectoria.
+
 ## Pendientes
 - Portafolio: Argentina, Costa Rica y el proyecto Scotiabank de Panamá no tienen periodo (falta el dato); poner la cantidad cuando el usuario la indique (en `index_fp.html` y en `countryData` de `index.html`).
 - Formación: reemplazar las iniciales de UDLA por su logo real (subirlo a `images/`).

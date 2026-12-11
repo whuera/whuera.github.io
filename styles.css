@@ -2493,3 +2493,14 @@ html, body { height: 100%; overflow: hidden; }
   border: 1px solid var(--hairline);
   border-radius: 12px;
 }
+
+/* Ola «velos de seda» detrás de cada pestaña (reusa .robot-canvas para colores y aparición) */
+.section { isolation: isolate; }
+.section > .wave-canvas {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 25%, #000 55%);
+  mask-image: linear-gradient(to bottom, transparent 25%, #000 55%);
+}
+.section > .wave-canvas.ready { opacity: 0.9; }

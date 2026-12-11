@@ -2504,3 +2504,23 @@ html, body { height: 100%; overflow: hidden; }
   mask-image: linear-gradient(to bottom, transparent 25%, #000 55%);
 }
 .section > .wave-canvas.ready { opacity: 0.9; }
+
+/* Presencia global: mapa fundido con su tarjeta, sin cuadrícula ni bordes; un solo color de acento */
+#worldMapContainer, :root[data-theme="dark"] #worldMapContainer { background: transparent; border: 0; border-radius: 0; }
+#worldMap {
+  -webkit-mask-image: radial-gradient(ellipse 75% 70% at 50% 50%, #000 60%, transparent 100%);
+  mask-image: radial-gradient(ellipse 75% 70% at 50% 50%, #000 60%, transparent 100%);
+}
+#worldMap .land { fill: color-mix(in srgb, var(--secondary-color) 14%, transparent); stroke: none; }
+#worldMap .hit {
+  fill: var(--secondary-color);
+  stroke: color-mix(in srgb, var(--secondary-color) 60%, #fff);
+  stroke-width: 0.5;
+  opacity: 0.85;
+  transition: opacity 0.2s ease;
+}
+#worldMap .hit:hover { opacity: 1; }
+#worldMap .pulse-ring { fill: none; stroke: var(--secondary-color); stroke-width: 1.5; }
+#worldMap .marker-dot { fill: #fff; stroke: var(--secondary-color); stroke-width: 1.5; }
+.map-legend { border-top: 0; }
+.legend-dot { background: var(--secondary-color); box-shadow: 0 0 6px color-mix(in srgb, var(--secondary-color) 60%, transparent); }

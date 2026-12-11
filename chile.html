@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Chile Projects - Portfolio Dashboard</title>
+    <title>Proyectos en Chile - Portafolio</title>
     <style>
         :root {
             --color-bg: #ffffff;
@@ -111,6 +111,14 @@
             font-size: 16px;
         }
 
+        .task-list {
+            padding-left: 20px;
+        }
+
+        .task-list li {
+            margin-bottom: 6px;
+        }
+
         .tech-list {
             display: flex;
             flex-wrap: wrap;
@@ -127,44 +135,76 @@
 </head>
 <body>
     <div class="container">
-        <h1>Projects in Chile 🇨🇱</h1>
+        <h1>Proyectos en Chile 🇨🇱</h1>
 
         <a href="index.html" class="back-link">
-            ← Back to Dashboard
+            ← Volver al portafolio
         </a>
 
         <!-- Project 1 -->
         <div class="project-card">
             <div class="project-header">
                 <div>
-                    <h2 class="project-title">Proyecto 1 - Chile</h2>
-                    <div class="project-client">Cliente: Por definir</div>
+                    <h2 class="project-title">Transformación del ATM en Hub de Pagos</h2>
+                    <div class="project-client">Cliente: Banco Santander Chile</div>
                 </div>
             </div>
 
             <div class="project-meta">
                 <div class="meta-item">
                     <span class="meta-label">País</span>
-                    <span class="meta-value">Chile</span>
+                    <span class="meta-value">Chile (Santiago)</span>
                 </div>
                 <div class="meta-item">
                     <span class="meta-label">Periodo</span>
-                    <span class="meta-value">Por definir</span>
+                    <span class="meta-value">2024 - 2025</span>
                 </div>
                 <div class="meta-item">
                     <span class="meta-label">Rol</span>
-                    <span class="meta-value">Por definir</span>
+                    <span class="meta-value">Arquitecto Transaccional / Líder de Implementación / Desarrollador Senior</span>
                 </div>
             </div>
 
             <div class="project-description">
-                <p>Descripción del proyecto por completar.</p>
+                <p>Implementación de nuevas funcionalidades que transformaron el ATM en un hub de pagos, con una nueva capa de servicios B2B dentro del ambiente ATM, integrada con plataformas de terceros y con el sistema de autorización del Banco.</p>
+            </div>
+
+            <div class="project-section">
+                <h3>Servicio al Usuario Final</h3>
+                <p>Mejorar la experiencia de los clientes en el ATM, ofreciéndoles una gama más amplia de servicios y pagos desde el mismo cajero.</p>
+            </div>
+
+            <div class="project-section">
+                <h3>Plataformas de implementación</h3>
+                <p>Banco Santander: Core de microservicios / Sistema de autorización / Redbanc: Switch Transaccional, Base24-eps, UPF</p>
+            </div>
+
+            <div class="project-section">
+                <h3>Tareas principales</h3>
+                <ul class="task-list">
+                    <li>Arquitectura y liderazgo de la implementación de la capa de ruteo transaccional que conecta el core de microservicios de Banco Santander con el switch transaccional de Redbanc</li>
+                    <li>Desarrollo de APIs Java (SOAP/REST) y componentes backend en C++ para el ruteo transaccional en Base24-eps</li>
+                    <li>Implementación de endpoints UPF y procedimientos de base de datos en Oracle PL/SQL</li>
+                </ul>
+            </div>
+
+            <div class="project-section">
+                <h3>Aporte principal</h3>
+                <p>Proyecto entregado a tiempo, con integración completa entre los sistemas de Banco Santander y el switch transaccional de Redbanc. Mejoró la confiabilidad y el rendimiento transaccional, y la satisfacción de los clientes gracias a los nuevos servicios en el ATM.</p>
             </div>
 
             <div class="project-section">
                 <h3>Tecnologías</h3>
                 <div class="tech-list">
-                    <span class="tech-tag">Por definir</span>
+                    <span class="tech-tag">ACI Base24-eps</span>
+                    <span class="tech-tag">UPF</span>
+                    <span class="tech-tag">Java</span>
+                    <span class="tech-tag">Spring Boot</span>
+                    <span class="tech-tag">C++</span>
+                    <span class="tech-tag">Oracle PL/SQL</span>
+                    <span class="tech-tag">Web Services (SOAP / Rest)</span>
+                    <span class="tech-tag">IntelliJ IDEA</span>
+                    <span class="tech-tag">Spring Tool Suite</span>
                 </div>
             </div>
         </div>
@@ -173,34 +213,64 @@
         <div class="project-card">
             <div class="project-header">
                 <div>
-                    <h2 class="project-title">Proyecto 2 - Chile</h2>
-                    <div class="project-client">Cliente: Por definir</div>
+                    <h2 class="project-title">Fusión Banco BICE - Banco Security</h2>
+                    <div class="project-client">Cliente: Banco BICE</div>
                 </div>
             </div>
 
             <div class="project-meta">
                 <div class="meta-item">
                     <span class="meta-label">País</span>
-                    <span class="meta-value">Chile</span>
+                    <span class="meta-value">Chile (Santiago)</span>
                 </div>
                 <div class="meta-item">
                     <span class="meta-label">Periodo</span>
-                    <span class="meta-value">Por definir</span>
+                    <span class="meta-value">2025</span>
                 </div>
                 <div class="meta-item">
                     <span class="meta-label">Rol</span>
-                    <span class="meta-value">Por definir</span>
+                    <span class="meta-value">Arquitecto Transaccional / Líder de Implementación de Soluciones</span>
                 </div>
             </div>
 
             <div class="project-description">
-                <p>Descripción del proyecto por completar.</p>
+                <p>Liderazgo de la implementación de la fusión entre Banco BICE y Banco Security, integrando los modelos de servicios transaccionales: operación front-end de ATM, procesos de back-office y conectividad con las redes VISA y Mastercard, bajo una arquitectura unificada.</p>
+            </div>
+
+            <div class="project-section">
+                <h3>Servicio al Usuario Final</h3>
+                <p>Que los clientes de ambos bancos sigan operando sin interrupciones en ATM, back-office y pagos con tarjetas VISA y Mastercard durante y después de la fusión.</p>
+            </div>
+
+            <div class="project-section">
+                <h3>Plataformas de implementación</h3>
+                <p>Banco BICE / Banco Security: ATM, Back-office / Redes VISA y Mastercard, Base24-eps, UPF</p>
+            </div>
+
+            <div class="project-section">
+                <h3>Tareas principales</h3>
+                <ul class="task-list">
+                    <li>Arquitectura de una infraestructura transaccional unificada que integra los sistemas de ambos bancos</li>
+                    <li>Integración de ATM, back-office y conectividad con las redes de pago (VISA / Mastercard)</li>
+                    <li>Desarrollo de APIs Java y componentes de ruteo en Base24-eps</li>
+                </ul>
+            </div>
+
+            <div class="project-section">
+                <h3>Aporte principal</h3>
+                <p>Proyecto entregado a tiempo, con integración completa de los sistemas transaccionales y de back-office de ambas instituciones e interoperabilidad total con las redes VISA y Mastercard.</p>
             </div>
 
             <div class="project-section">
                 <h3>Tecnologías</h3>
                 <div class="tech-list">
-                    <span class="tech-tag">Por definir</span>
+                    <span class="tech-tag">ACI Base24-eps</span>
+                    <span class="tech-tag">UPF</span>
+                    <span class="tech-tag">Java</span>
+                    <span class="tech-tag">Spring Boot</span>
+                    <span class="tech-tag">C++</span>
+                    <span class="tech-tag">Oracle PL/SQL</span>
+                    <span class="tech-tag">Web Services (SOAP / Rest)</span>
                 </div>
             </div>
         </div>

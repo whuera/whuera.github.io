@@ -1,6 +1,7 @@
 // Robot de partículas (adaptado del hero de Vortex) para la pestaña Datos.
-// Las partículas llegan como carriles de datos, forman el busto y siguen vivas: ola de luz,
-// partículas que se sueltan y vuelven, y la cabeza que sigue al cursor. Toda la animación corre
+// Las partículas llegan como carriles de datos y forman el busto. Una vez formado ninguna se suelta: la
+// vida va por dentro, en impulsos que nacen con un destello del visor y bajan por la red neuronal grabada
+// en la superficie (bust.worker.js). La cabeza sigue al cursor. Toda la animación corre
 // en el vertex shader; la CPU solo actualiza uniforms. Se pausa cuando el canvas no se ve
 // (otra pestaña del CV o ventana oculta) y respeta prefers-reduced-motion.
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js';
@@ -8,7 +9,8 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.m
 // ponytail: perillas de densidad; el canvas es chico, así que bastante menos que en Vortex (140k).
 const MOBILE = matchMedia('(pointer: coarse)').matches || innerWidth < 700;
 const N = MOBILE ? 24000 : 45000;
-const M = MOBILE ? 500 : 900;
+const PERIOD = 3.4; // segundos entre impulsos
+const SPEED = 0.27; // metros por segundo a lo largo de la red
 const PIVOT = [0, 0.07, -0.01];
 const BASE_YAW = -0.42; // mira hacia la izquierda, hacia el nombre
 const ZOOM = 1.5; // tamaño del robot (1 = como en Vortex); también agranda las partículas
@@ -65,7 +67,10 @@ const BODY_VS = /* glsl */ `
 attribute vec3 aNormal;
 attribute vec2 aMat;   // material, cabeza
 attribute vec4 aRand;
-uniform float uTime, uBuild, uScale, uSize, uAspect, uMouseOn, uScanY, uAlpha;
+attribute vec3 aNet;   // fase en la red, cercanía a un trazo, semilla
+uniform float uTime, uBuild, uScale, uSize, uAspect, uMouseOn, uScanY, uAlpha, uWake, uDark;
+uniform vec2 uFire;    // metros recorridos por los dos últimos impulsos
+uniform vec2 uFireId;
 uniform mat3 uHeadRot;
 uniform vec3 uPivot, uAccent, uEmber;
 uniform vec3 uCols[5];
@@ -73,6 +78,12 @@ uniform vec2 uMouse;
 varying vec3 vCol;
 varying float vAlpha;
 ${NOISE}
+// Frente nítido y estela que se apaga detrás. Cada impulso prefiere unas ramas de la red.
+float pulse(float front, float id) {
+  float d = front - aNet.x;
+  float lit = d < 0.0 ? exp(d / 0.006) : exp(-d / 0.065);
+  return lit * mix(0.2, 1.0, step(0.35, fract(aNet.z * 7.31 + id * 0.618)));
+}
 void main() {
   vec3 p = position, n = aNormal;
   if (aMat.y > 0.5) { p = uHeadRot * (p - uPivot) + uPivot; n = uHeadRot * n; }
@@ -90,12 +101,10 @@ void main() {
     q += flow3(q * 1.8 + vec3(0.0, 0.0, uTime * 0.25)) * 0.1 * sin(k * 3.14159);
   }
 
-  // 2 · Vida: ola de reescritura que sube y unas pocas partículas que se sueltan y regresan.
+  // 2 · Vida: luz que recorre la superficie, sin mover partículas. La banda sella la forma una sola vez.
+  int m = int(aMat.x + 0.5);
   float band = exp(-pow((p.y - uScanY) / 0.016, 2.0));
-  q += n * band * 0.005;
-  float ph = fract(uTime * 0.06 + aRand.x * 17.0);
-  float det = sin(clamp((ph - 0.972) / 0.028, 0.0, 1.0) * 3.14159) * k;
-  q += (n * 0.045 + flow3(p * 7.0 + uTime * 0.3) * 0.03) * det;
+  float fire = (pulse(uFire.x, uFireId.x) + pulse(uFire.y, uFireId.y)) * aNet.y * uWake;
 
   vec4 mv = modelViewMatrix * vec4(q, 1.0);
   vec4 cp = projectionMatrix * mv;
@@ -106,60 +115,39 @@ void main() {
   vec3 nv = normalize(normalMatrix * n);
   mv.xyz += nv * att * 0.01;
 
-  int m = int(aMat.x + 0.5);
   vec3 L = normalize(vec3(-0.75, 0.55, 0.4));
   float ndl = max(dot(nv, L), 0.0);
   float spec = pow(max(dot(nv, normalize(L + vec3(0.0, 0.0, 1.0))), 0.0), m == 3 ? 70.0 : 22.0) * (m == 3 ? 1.1 : m == 0 ? 0.4 : 0.2);
   float rim = pow(1.0 - max(nv.z, 0.0), 3.0);
   vec3 col = uCols[m] * (0.1 + ndl * ndl) + spec + uAccent * rim * 0.35;
-  if (m == 2) col = uEmber * 1.3;
-  col += uAccent * band * 0.5 + uAccent * det * 0.6;
+  if (m == 2) {
+    // Visor: se abre desde el centro al despertar, destella al nacer cada impulso y un brillo lo recorre.
+    float open = 1.0 - smoothstep(0.075 * uWake - 0.004, 0.075 * uWake + 0.004, abs(position.x));
+    float eye = exp(-pow((position.x - sin(uTime * 0.7) * 0.055) / 0.014, 2.0));
+    float flash = exp(-uFire.x / 0.09);
+    col = uEmber * (0.12 + open * (1.0 + flash * 0.7 + eye * 0.6)) + open * (flash * 0.12 + eye * 0.25) * uDark;
+  }
+  // El impulso nace naranja en el visor y se vuelve del color de acento al bajar por el cuello.
+  vec3 hot = mix(uEmber * 1.25, mix(uAccent, vec3(1.0), 0.4 * uDark), smoothstep(0.13, 0.22, aNet.x));
+  if (m > 4) col = uAccent * 0.9;
+  col = mix(col, hot, clamp(fire * (m > 4 ? 1.5 : 1.0), 0.0, 1.0));
+  col += uAccent * band * 0.7;
   col = mix(col, mix(uAccent, vec3(1.0), 0.4), att * 0.65);
   col = mix(uAccent, col, k);
 
-  float a = (m == 4 ? 0.12 : 0.6) * smoothstep(-0.15, 0.15, nv.z);
+  // Trazos más marcados que en Vortex: aquí el robot se ve mucho más pequeño.
+  float a = (m == 4 ? 0.12 : m == 5 ? 0.3 + 0.7 * fire : m == 6 ? 0.45 + 0.55 * fire : m == 7 ? 0.2 + 0.8 * fire : 0.6)
+    * smoothstep(-0.15, 0.15, nv.z);
   a *= smoothstep(-0.37, -0.2, p.y);
 
   // Profundidad de campo: fuera de foco = más grande y más tenue.
   float depth = -mv.z;
-  float size = uSize + abs(depth - 1.9) * 0.018 + (1.0 - k) * 0.003;
+  float size = uSize + abs(depth - 1.9) * 0.018 + (1.0 - k) * 0.003 + (m > 4 ? fire * 0.0025 : 0.0);
   a *= clamp(uSize / size, 0.12, 1.0);
   gl_PointSize = size * uScale / depth;
   gl_Position = projectionMatrix * mv;
   vCol = col;
   vAlpha = a * uAlpha;
-}`;
-
-// Polvo ambiental y flujos de datos que siguen alimentando la forma.
-const AMBIENT_VS = /* glsl */ `
-attribute vec4 aRand;
-uniform float uTime, uScale, uFeed, uAlpha;
-uniform vec3 uAccent;
-varying vec3 vCol;
-varying float vAlpha;
-${NOISE}
-void main() {
-  vec3 p;
-  float a;
-  if (aRand.w < 0.65) {
-    p = vec3(-1.6 + aRand.x * 3.2, -0.6 + aRand.y * 1.2, -1.2 + aRand.z * 1.8);
-    p += flow3(p * 0.35 + uTime * 0.025) * 0.09;
-    a = 0.22;
-  } else {
-    float side = fract(aRand.w * 7.0) < 0.5 ? -1.0 : 1.0;
-    float fr = fract(uTime * (0.05 + aRand.z * 0.05) + aRand.x);
-    float lane = floor(aRand.y * 14.0);
-    p = vec3(side * mix(2.4, 0.22, fr), -0.33 + lane * 0.048, -0.04 + fract(aRand.z * 9.0) * 0.08);
-    p.y += sin(fr * 6.2831 + lane) * 0.006;
-    a = sin(fr * 3.14159) * smoothstep(1.0, 0.85, fr) * 0.5 * uFeed;
-  }
-  vec4 mv = modelViewMatrix * vec4(p, 1.0);
-  float depth = -mv.z;
-  float size = 0.004 + abs(depth - 1.9) * 0.012;
-  gl_PointSize = size * uScale / depth;
-  gl_Position = projectionMatrix * mv;
-  vCol = uAccent;
-  vAlpha = a * clamp(0.004 / size, 0.08, 1.0) * uAlpha;
 }`;
 
 const FS = /* glsl */ `
@@ -218,12 +206,13 @@ export function mountRobot(canvas) {
     uScanY: { value: 9 }, uAlpha: { value: 1 },
     uHeadRot: { value: new THREE.Matrix3() }, uPivot: { value: new THREE.Vector3(...PIVOT) },
     uAccent: { value: new THREE.Vector3() }, uEmber: { value: new THREE.Vector3() },
+    uWake: { value: 0 }, uDark: { value: 1 },
+    uFire: { value: new THREE.Vector2() }, uFireId: { value: new THREE.Vector2() },
     uCols: { value: [0, 1, 2, 3, 4].map(() => new THREE.Vector3()) },
   };
-  const au = { uTime: u.uTime, uScale: u.uScale, uFeed: { value: 0 }, uAlpha: { value: 1 }, uAccent: u.uAccent };
-  const matOpts = { fragmentShader: FS, transparent: true, depthWrite: false, depthTest: false };
-  const bodyMat = new THREE.ShaderMaterial({ uniforms: u, vertexShader: BODY_VS, ...matOpts });
-  const ambientMat = new THREE.ShaderMaterial({ uniforms: au, vertexShader: AMBIENT_VS, ...matOpts });
+  const bodyMat = new THREE.ShaderMaterial({
+    uniforms: u, vertexShader: BODY_VS, fragmentShader: FS, transparent: true, depthWrite: false, depthTest: false,
+  });
 
   let dark = false;
   const setPalette = () => {
@@ -236,29 +225,23 @@ export function mountRobot(canvas) {
       ? [text.clone().lerp(accent, 0.14), accent.clone().multiplyScalar(0.42), ember, accent.clone().multiplyScalar(0.2), accent.clone().multiplyScalar(0.3)]
       : [accent.clone().lerp(text, 0.25), text, ember, text, accent];
     cols.forEach((c, i) => u.uCols.value[i].copy(c));
-    for (const m of [bodyMat, ambientMat]) {
-      m.blending = dark ? THREE.AdditiveBlending : THREE.NormalBlending;
-      m.needsUpdate = true;
-    }
+    u.uDark.value = dark ? 1 : 0;
+    bodyMat.blending = dark ? THREE.AdditiveBlending : THREE.NormalBlending;
+    bodyMat.needsUpdate = true;
     kick();
   };
-
-  const ageo = new THREE.BufferGeometry();
-  ageo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(M * 3), 3));
-  ageo.setAttribute('aRand', new THREE.BufferAttribute(new Float32Array(M * 4).map(Math.random), 4));
-  ageo.boundingSphere = new THREE.Sphere(new THREE.Vector3(), 10);
-  scene.add(new THREE.Points(ageo, ambientMat));
 
   const bust = new THREE.Points(new THREE.BufferGeometry(), bodyMat);
   bust.visible = false;
   scene.add(bust);
-  const worker = new Worker(new URL('./bust.worker.js', import.meta.url));
+  const worker = new Worker(new URL('./bust.worker.js?v=20261229b', import.meta.url));
   worker.onmessage = ({ data }) => {
     worker.terminate();
     const geo = bust.geometry;
     geo.setAttribute('position', new THREE.BufferAttribute(data.pos, 3));
     geo.setAttribute('aNormal', new THREE.BufferAttribute(data.nor, 3));
     geo.setAttribute('aMat', new THREE.BufferAttribute(data.mat, 2));
+    geo.setAttribute('aNet', new THREE.BufferAttribute(data.net, 3));
     geo.setAttribute('aRand', new THREE.BufferAttribute(new Float32Array(N * 4).map(Math.random), 4));
     geo.boundingSphere = new THREE.Sphere(new THREE.Vector3(), 5);
     bust.visible = true;
@@ -268,7 +251,7 @@ export function mountRobot(canvas) {
   worker.postMessage({ n: N });
 
   // Bucle: corre solo con el canvas visible y la ventana activa; con movimiento reducido, un cuadro.
-  let raf = 0, last = 0, t = 0, visible = false;
+  let raf = 0, last = 0, t = 0, thought = 0, visible = false;
   const gaze = createGaze();
   const headPt = new THREE.Vector3();
   const euler = new THREE.Euler(0, 0, 0, 'YXZ');
@@ -276,11 +259,17 @@ export function mountRobot(canvas) {
 
   const frame = (dt) => {
     u.uTime.value = t;
-    u.uBuild.value = reduced ? 2 : bust.visible ? Math.min(u.uBuild.value + dt / 2.4, 2) : 0;
-    au.uFeed.value = clamp((u.uBuild.value - 1.3) * 2, 0, 1);
-    u.uScanY.value = reduced ? 9 : -0.45 + ((t % 7) / 7) * 1.6;
+    u.uBuild.value = reduced ? 2 : bust.visible ? Math.min(u.uBuild.value + dt / 2.4, 3) : 0;
+    const wake = clamp((u.uBuild.value - 1.35) / 0.4, 0, 1);
+    u.uWake.value = wake * wake * (3 - 2 * wake);
+    u.uScanY.value = reduced ? 9 : -0.45 + (u.uBuild.value - 1.05) * 1.3;
+    // Un impulso cada PERIOD segundos; el anterior termina de bajar mientras nace el nuevo.
+    thought = wake > 0 ? thought + dt : 0;
+    const beat = Math.floor(thought / PERIOD), since = thought - beat * PERIOD;
+    if (reduced) u.uFire.value.set(0.42, 0.12);
+    else u.uFire.value.set(since * SPEED, beat > 0 ? (since + PERIOD) * SPEED : 99);
+    u.uFireId.value.set(beat, beat - 1);
     u.uAlpha.value = dark ? 1.6 : 0.9; // ponytail: más brillo en oscuro porque hay menos partículas que en Vortex
-    au.uAlpha.value = dark ? 1 : 0.7;
 
     const yaw = BASE_YAW + (reduced ? 0 : Math.sin(t * 0.21) * 0.05);
     bust.rotation.y = yaw;

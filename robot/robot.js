@@ -13,6 +13,7 @@ const PERIOD = 3.4; // segundos entre impulsos
 const SPEED = 0.27; // metros por segundo a lo largo de la red
 const PIVOT = [0, 0.07, -0.01];
 const BASE_YAW = -0.42; // mira hacia la izquierda, hacia el nombre
+const RIGHT = 0.5; // distancia del centro del robot al borde derecho, en altos del canvas
 const ZOOM = 1.5; // tamaño del robot (1 = como en Vortex); también agranda las partículas
 
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
@@ -127,8 +128,8 @@ void main() {
     float flash = exp(-uFire.x / 0.09);
     col = uEmber * (0.12 + open * (1.0 + flash * 0.7 + eye * 0.6)) + open * (flash * 0.12 + eye * 0.25) * uDark;
   }
-  // El impulso nace naranja en el visor y se vuelve del color de acento al bajar por el cuello.
-  vec3 hot = mix(uEmber * 1.25, mix(uAccent, vec3(1.0), 0.4 * uDark), smoothstep(0.13, 0.22, aNet.x));
+  // Solo el visor es naranja: con impulsos naranjas en la cara, los trazos parecían ojos y una boca triste.
+  vec3 hot = mix(uAccent, vec3(1.0), 0.4 * uDark);
   if (m > 4) col = uAccent * 0.9;
   col = mix(col, hot, clamp(fire * (m > 4 ? 1.5 : 1.0), 0.0, 1.0));
   col += uAccent * band * 0.7;
@@ -136,7 +137,7 @@ void main() {
   col = mix(uAccent, col, k);
 
   // Trazos más marcados que en Vortex: aquí el robot se ve mucho más pequeño.
-  float a = (m == 4 ? 0.12 : m == 5 ? 0.3 + 0.7 * fire : m == 6 ? 0.45 + 0.55 * fire : m == 7 ? 0.2 + 0.8 * fire : 0.6)
+  float a = (m == 4 ? 0.12 : m == 5 ? 0.3 + 0.7 * fire : m == 6 ? 0.45 + 0.55 * fire : m == 7 ? 0.2 + 0.3 * fire : 0.6)
     * smoothstep(-0.15, 0.15, nv.z);
   a *= smoothstep(-0.37, -0.2, p.y);
 
@@ -306,7 +307,8 @@ export function mountRobot(canvas) {
     renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
-    camera.updateProjectionMatrix();
+    // A la derecha del nombre; si el canvas es angosto (móvil), se queda centrado.
+    camera.setViewOffset(w, h, -Math.max(0, w / 2 - h * RIGHT), 0, w, h);
     u.uScale.value = (h * renderer.getPixelRatio() * camera.projectionMatrix.elements[5]) / 2;
     u.uAspect.value = w / h;
     kick();

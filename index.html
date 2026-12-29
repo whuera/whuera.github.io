@@ -603,7 +603,7 @@
             const canvas = document.getElementById('robotCanvas');
             if (!canvas) return;
             const idle = window.requestIdleCallback || (cb => setTimeout(cb, 200));
-            idle(() => import('./robot/robot.js?v=20261229d')
+            idle(() => import('./robot/robot.js?v=20261229f')
                 .then(m => m.mountRobot(canvas))
                 .catch(err => { console.warn('Robot no disponible:', err); canvas.remove(); }));
             // Ola «velos de seda» detrás de cada pestaña, menos Portafolio.
